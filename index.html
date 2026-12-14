@@ -194,7 +194,6 @@
     }
 
     function apriPosteItaliane() {
-      // 1. Copia immediata negli appunti
       copiaTesto(NUMERO_POSTE);
 
       const ua = navigator.userAgent || navigator.vendor || window.opera;
@@ -202,10 +201,9 @@
       const isIOS = /iPad|iPhone|iPod/.test(ua) && !window.MSStream;
 
       const storeUrl = isIOS
-        ? "https://apps.apple.com/it/app/poste-italiane/id458507535"
+        ? "https://apps.apple.com/it/app/poste-italiane/id781421802"
         : "https://play.google.com/store/apps/details?id=posteitaliane.posteapp.appposte";
 
-      // 2. Mostra istruzioni e link manuale di emergenza
       const toast = document.getElementById("toast");
       toast.innerHTML = `
         <span class="toast-title">✓ Numero ${NUMERO_POSTE} copiato!</span>
@@ -215,15 +213,14 @@
           <li>Tocca <strong>P2P Invia e richiedi denaro</strong></li>
           <li>Seleziona <strong>Invia denaro</strong> e incolla il numero</li>
         </ol>
-        <a href="${storeUrl}" class="store-fallback" target="_blank" rel="noopener">Non si è aperta? Apri da qui →</a>
+        <a href="${storeUrl}" class="store-fallback" target="_blank" rel="noopener">Apri l'app Poste Italiane →</a>
       `;
       toast.classList.add("show");
 
-      // 3. Apertura sincrona senza setTimeout (obbligatoria su mobile)
       if (isAndroid) {
         window.location.href = "intent://#Intent;package=posteitaliane.posteapp.appposte;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;end";
       } else if (isIOS) {
-        window.location.href = "https://apps.apple.com/it/app/poste-italiane/id458507535";
+        window.location.href = "https://apps.apple.com/it/app/poste-italiane/id781421802";
       }
     }
   </script>
