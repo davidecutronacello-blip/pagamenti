@@ -125,6 +125,15 @@
       margin-bottom: 3px;
     }
 
+    .store-fallback {
+      display: inline-block;
+      margin-top: 10px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #0047bb;
+      text-decoration: underline;
+    }
+
     @keyframes fadeIn {
       from { opacity: 0; transform: translateY(4px); }
       to { opacity: 1; transform: translateY(0); }
@@ -146,7 +155,7 @@
         <span>Paga con PayPal</span>
       </a>
 
-      <!-- Tasto 2: Poste Italiane P2P (copia numero + apre app Poste Italiane) -->
+      <!-- Tasto 2: Poste Italiane P2P -->
       <button type="button" class="btn btn-poste" onclick="apriPosteItaliane()">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
           <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
@@ -185,35 +194,37 @@
     }
 
     function apriPosteItaliane() {
+      // 1. Copia immediata negli appunti
       copiaTesto(NUMERO_POSTE);
-
-      const toast = document.getElementById("toast");
-      toast.innerHTML = `
-        <span class="toast-title">✓ Numero ${NUMERO_POSTE} copiato!</span>
-        <ol>
-          <li>Apri <strong>Operazioni</strong></li>
-          <li>Tocca <strong>P2P Invia e richiedi denaro</strong></li>
-          <li>Seleziona <strong>Invia denaro</strong> e incolla il numero</li>
-        </ol>
-      `;
-      toast.classList.add("show");
 
       const ua = navigator.userAgent || navigator.vendor || window.opera;
       const isAndroid = /android/i.test(ua);
       const isIOS = /iPad|iPhone|iPod/.test(ua) && !window.MSStream;
 
-      setTimeout(() => {
-        if (isAndroid) {
-          window.location.href = "intent://#Intent;package=posteitaliane.posteapp.apppostepay;scheme=postepay;end";
-        } else if (isIOS) {
-          window.location.href = "postepay://";
-          setTimeout(() => {
-            window.location.href = "https://apps.apple.com/it/app/poste-italiane/id458507535";
-          }, 1500);
-        } else {
-          window.open("https://www.poste.it/app-poste-italiane.html", "_blank");
-        }
-      }, 450);
+      const storeUrl = isIOS
+        ? "https://apps.apple.com/it/app/poste-italiane/id458507535"
+        : "https://play.google.com/store/apps/details?id=posteitaliane.posteapp.appposte";
+
+      // 2. Mostra istruzioni e link manuale di emergenza
+      const toast = document.getElementById("toast");
+      toast.innerHTML = `
+        <span class="toast-title">✓ Numero ${NUMERO_POSTE} copiato!</span>
+        <ol>
+          <li>Apri l'app <strong>Poste Italiane</strong></li>
+          <li>Vai su <strong>Operazioni</strong></li>
+          <li>Tocca <strong>P2P Invia e richiedi denaro</strong></li>
+          <li>Seleziona <strong>Invia denaro</strong> e incolla il numero</li>
+        </ol>
+        <a href="${storeUrl}" class="store-fallback" target="_blank" rel="noopener">Non si è aperta? Apri da qui →</a>
+      `;
+      toast.classList.add("show");
+
+      // 3. Apertura sincrona senza setTimeout (obbligatoria su mobile)
+      if (isAndroid) {
+        window.location.href = "intent://#Intent;package=posteitaliane.posteapp.appposte;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;end";
+      } else if (isIOS) {
+        window.location.href = "https://apps.apple.com/it/app/poste-italiane/id458507535";
+      }
     }
   </script>
 
