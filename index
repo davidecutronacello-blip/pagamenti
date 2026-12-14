@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Invia Pagamento - Chiesa Bagheria</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: #f4f6f9;
+      color: #111827;
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .card {
+      background: #ffffff;
+      width: 100%;
+      max-width: 400px;
+      border-radius: 24px;
+      padding: 32px 24px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 1.45rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+      color: #0f172a;
+    }
+
+    .subtitle {
+      font-size: 0.95rem;
+      color: #64748b;
+      margin-bottom: 28px;
+    }
+
+    .buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      width: 100%;
+      padding: 18px 20px;
+      border: none;
+      border-radius: 16px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.12s ease, opacity 0.12s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+      opacity: 0.9;
+    }
+
+    .btn-paypal {
+      background-color: #0070ba;
+      color: #ffffff;
+      box-shadow: 0 6px 16px rgba(0, 112, 186, 0.25);
+    }
+
+    .btn-poste {
+      background-color: #eedc00;
+      color: #0047bb;
+      box-shadow: 0 6px 16px rgba(238, 220, 0, 0.35);
+    }
+
+    .btn svg {
+      width: 24px;
+      height: 24px;
+      flex-shrink: 0;
+    }
+
+    .toast {
+      margin-top: 22px;
+      padding: 14px 16px;
+      background-color: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      color: #065f46;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      line-height: 1.4;
+      display: none;
+    }
+
+    .toast.show {
+      display: block;
+      animation: fadeIn 0.25s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h1>Scegli come inviare</h1>
+    <p class="subtitle">Tocca un metodo per aprire direttamente l'app</p>
+
+    <div class="buttons">
+      <!-- Tasto 1: PayPal.Me diretto all'importo -->
+      <a href="https://paypal.me/chiesabagheria" class="btn btn-paypal" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor">
+          <path d="M7.076 21.337H2.47a.641.641 0 0 1-.633-.74L4.944.901C5.026.382 5.474 0 5.998 0h7.46c2.57 0 4.578.543 5.69 1.81 1.01 1.15 1.304 2.42 1.012 4.287-.023.143-.047.288-.077.437-.983 5.05-4.349 6.797-8.647 6.797h-2.19c-.524 0-.968.382-1.05.9l-1.12 7.106zm14.146-14.42a3.35 3.35 0 0 0-.607-.541c-.013.076-.026.175-.041.254-.93 4.778-4.005 7.201-9.138 7.201h-2.19a.563.563 0 0 0-.556.479l-1.187 7.527h-.506l-.24 1.516a.56.56 0 0 0 .554.647h3.882c.46 0 .85-.334.922-.788.06-.26.76-4.852.816-5.09a.932.932 0 0 1 .923-.788h.58c3.76 0 6.705-1.528 7.565-5.946.36-1.847.174-3.388-.777-4.471z"/>
+        </svg>
+        <span>Paga con PayPal</span>
+      </a>
+
+      <!-- Tasto 2: BancoPosta P2P (copia numero + apre app) -->
+      <button type="button" class="btn btn-poste" onclick="apriBancoPosta()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
+          <line x1="12" y1="18" x2="12.01" y2="18"></line>
+        </svg>
+        <span>Paga con BancoPosta P2P</span>
+      </button>
+    </div>
+
+    <div id="toast" class="toast"></div>
+  </div>
+
+  <script>
+    const NUMERO_POSTE = "3293715381";
+
+    function copiaTesto(testo) {
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(testo).catch(() => fallbackCopia(testo));
+      } else {
+        fallbackCopia(testo);
+      }
+    }
+
+    function fallbackCopia(testo) {
+      const textArea = document.createElement("textarea");
+      textArea.value = testo;
+      textArea.style.position = "fixed";
+      textArea.style.left = "-9999px";
+      document.body.appendChild(textArea);
+      textArea.focus();
+      textArea.select();
+      try {
+        document.execCommand("copy");
+      } catch (err) {}
+      document.body.removeChild(textArea);
+    }
+
+    function apriBancoPosta() {
+      copiaTesto(NUMERO_POSTE);
+
+      const toast = document.getElementById("toast");
+      toast.innerHTML = `Numero <strong>${NUMERO_POSTE}</strong> copiato!<br>Incollalo nella sezione <strong>P2P &gt; Invia denaro</strong> di BancoPosta.`;
+      toast.classList.add("show");
+
+      const ua = navigator.userAgent || navigator.vendor || window.opera;
+      const isAndroid = /android/i.test(ua);
+      const isIOS = /iPad|iPhone|iPod/.test(ua) && !window.MSStream;
+
+      setTimeout(() => {
+        if (isAndroid) {
+          window.location.href = "intent://#Intent;package=posteitaliane.posteapp.appbpol;scheme=bancoposta;end";
+        } else if (isIOS) {
+          window.location.href = "bancoposta://";
+          setTimeout(() => {
+            window.location.href = "https://apps.apple.com/it/app/bancoposta/id462608532";
+          }, 1500);
+        } else {
+          window.open("https://www.poste.it/prodotti/app-bancoposta.html", "_blank");
+        }
+      }, 300);
+    }
+  </script>
+
+</body>
+</html>
