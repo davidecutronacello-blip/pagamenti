@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Invia Pagamento - Chiesa Bagheria</title>
+  <meta name="apple-itunes-app" content="app-id=781421802">
+  <title>Invia Contributo - Pastore Alessandro Spinnato</title>
   <style>
     * {
       box-sizing: border-box;
@@ -26,42 +27,42 @@
     .card {
       background: #ffffff;
       width: 100%;
-      max-width: 400px;
+      max-width: 420px;
       border-radius: 24px;
-      padding: 32px 24px;
+      padding: 30px 22px;
       box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
       text-align: center;
     }
 
     h1 {
-      font-size: 1.45rem;
+      font-size: 1.4rem;
       font-weight: 800;
       margin-bottom: 6px;
       color: #0f172a;
     }
 
     .subtitle {
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       color: #64748b;
-      margin-bottom: 28px;
+      margin-bottom: 24px;
     }
 
     .buttons {
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 14px;
     }
 
     .btn {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 12px;
+      gap: 10px;
       width: 100%;
-      padding: 18px 20px;
+      padding: 16px 18px;
       border: none;
       border-radius: 16px;
-      font-size: 1.1rem;
+      font-size: 1.05rem;
       font-weight: 700;
       cursor: pointer;
       text-decoration: none;
@@ -86,19 +87,96 @@
     }
 
     .btn svg {
-      width: 24px;
-      height: 24px;
+      width: 22px;
+      height: 22px;
       flex-shrink: 0;
     }
 
+    /* Box Bonifico Bancario */
+    .bank-box {
+      margin-top: 18px;
+      padding: 18px 16px;
+      background-color: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 18px;
+      text-align: left;
+    }
+
+    .bank-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 12px;
+    }
+
+    .bank-field {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .bank-field:last-child {
+      margin-bottom: 0;
+    }
+
+    .field-info {
+      overflow: hidden;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #64748b;
+      margin-bottom: 2px;
+    }
+
+    .field-value {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #0f172a;
+      word-break: break-all;
+    }
+
+    .copy-mini-btn {
+      background-color: #e2e8f0;
+      color: #1e293b;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .copy-mini-btn.copied {
+      background-color: #10b981;
+      color: #ffffff;
+    }
+
+    /* Avviso dinamico */
     .toast {
-      margin-top: 22px;
-      padding: 16px;
+      margin-top: 18px;
+      padding: 15px 16px;
       background-color: #fefce8;
       border: 1px solid #fde047;
       color: #1e293b;
       border-radius: 14px;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       line-height: 1.5;
       text-align: left;
       display: none;
@@ -144,16 +222,16 @@
 
   <div class="card">
     <h1>Scegli come inviare</h1>
-    <p class="subtitle">Tocca un metodo per aprire direttamente l'app</p>
+    <p class="subtitle">Tocca un metodo per copiare i dati o aprire l'app</p>
 
     <div class="buttons">
-      <!-- Tasto 1: PayPal.Me diretto all'importo -->
-      <a href="https://paypal.me/chiesabagheria" class="btn btn-paypal" target="_blank" rel="noopener">
+      <!-- Tasto 1: PayPal (copia email + apre PayPal) -->
+      <button type="button" class="btn btn-paypal" onclick="apriPayPal()">
         <svg viewBox="0 0 24 24" fill="currentColor">
           <path d="M7.076 21.337H2.47a.641.641 0 0 1-.633-.74L4.944.901C5.026.382 5.474 0 5.998 0h7.46c2.57 0 4.578.543 5.69 1.81 1.01 1.15 1.304 2.42 1.012 4.287-.023.143-.047.288-.077.437-.983 5.05-4.349 6.797-8.647 6.797h-2.19c-.524 0-.968.382-1.05.9l-1.12 7.106zm14.146-14.42a3.35 3.35 0 0 0-.607-.541c-.013.076-.026.175-.041.254-.93 4.778-4.005 7.201-9.138 7.201h-2.19a.563.563 0 0 0-.556.479l-1.187 7.527h-.506l-.24 1.516a.56.56 0 0 0 .554.647h3.882c.46 0 .85-.334.922-.788.06-.26.76-4.852.816-5.09a.932.932 0 0 1 .923-.788h.58c3.76 0 6.705-1.528 7.565-5.946.36-1.847.174-3.388-.777-4.471z"/>
         </svg>
         <span>Paga con PayPal</span>
-      </a>
+      </button>
 
       <!-- Tasto 2: Poste Italiane P2P -->
       <button type="button" class="btn btn-poste" onclick="apriPosteItaliane()">
@@ -165,10 +243,42 @@
       </button>
     </div>
 
+    <!-- Box 3: Bonifico Bancario / Istantaneo -->
+    <div class="bank-box">
+      <div class="bank-header">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0f172a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="3" y1="22" x2="21" y2="22"></line>
+          <line x1="6" y1="18" x2="6" y2="11"></line>
+          <line x1="10" y1="18" x2="10" y2="11"></line>
+          <line x1="14" y1="18" x2="14" y2="11"></line>
+          <line x1="18" y1="18" x2="18" y2="11"></line>
+          <polygon points="12 2 20 7 4 7"></polygon>
+        </svg>
+        <span>Bonifico Istantaneo / Ordinario</span>
+      </div>
+
+      <div class="bank-field">
+        <div class="field-info">
+          <span class="field-label">Intestatario</span>
+          <span class="field-value" id="val-intestatario">Pastore Alessandro Spinnato</span>
+        </div>
+        <button type="button" class="copy-mini-btn" onclick="copiaCampo('Pastore Alessandro Spinnato', this)">Copia</button>
+      </div>
+
+      <div class="bank-field">
+        <div class="field-info">
+          <span class="field-label">IBAN</span>
+          <span class="field-value" id="val-iban">IT86F3608105138258111958122</span>
+        </div>
+        <button type="button" class="copy-mini-btn" onclick="copiaCampo('IT86F3608105138258111958122', this)">Copia</button>
+      </div>
+    </div>
+
     <div id="toast" class="toast"></div>
   </div>
 
   <script>
+    const EMAIL_PAYPAL = "manuelasbirulina@gmail.com";
     const NUMERO_POSTE = "3293715381";
 
     function copiaTesto(testo) {
@@ -193,6 +303,37 @@
       document.body.removeChild(textArea);
     }
 
+    function copiaCampo(valore, bottone) {
+      copiaTesto(valore);
+      const testoOriginale = bottone.textContent;
+      bottone.textContent = "Copiato!";
+      bottone.classList.add("copied");
+      setTimeout(() => {
+        bottone.textContent = testoOriginale;
+        bottone.classList.remove("copied");
+      }, 2000);
+    }
+
+    function apriPayPal() {
+      copiaTesto(EMAIL_PAYPAL);
+
+      const toast = document.getElementById("toast");
+      toast.style.backgroundColor = "#eff6ff";
+      toast.style.borderColor = "#93c5fd";
+      toast.innerHTML = `
+        <span class="toast-title" style="color:#0070ba;">✓ Email ${EMAIL_PAYPAL} copiata!</span>
+        <ol>
+          <li>Apri <strong>PayPal</strong> e tocca <strong>Invia</strong></li>
+          <li>Incolla l'email copiata nel campo destinatario</li>
+          <li>Seleziona <strong>Per amici e familiari</strong> (zero commissioni)</li>
+        </ol>
+        <a href="https://www.paypal.com/myaccount/transfer/homepage" class="store-fallback" style="color:#0070ba;" target="_blank" rel="noopener">Apri PayPal ora →</a>
+      `;
+      toast.classList.add("show");
+
+      window.open("https://www.paypal.com/myaccount/transfer/homepage", "_blank");
+    }
+
     function apriPosteItaliane() {
       copiaTesto(NUMERO_POSTE);
 
@@ -205,6 +346,8 @@
         : "https://play.google.com/store/apps/details?id=posteitaliane.posteapp.appposte";
 
       const toast = document.getElementById("toast");
+      toast.style.backgroundColor = "#fefce8";
+      toast.style.borderColor = "#fde047";
       toast.innerHTML = `
         <span class="toast-title">✓ Numero ${NUMERO_POSTE} copiato!</span>
         <ol>
@@ -218,12 +361,15 @@
       toast.classList.add("show");
 
       if (isAndroid) {
-        window.location.href = "intent://#Intent;package=posteitaliane.posteapp.appposte;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;end";
+        window.location.href = "intent://#Intent;package=posteitaliane.posteapp.appposte;end";
       } else if (isIOS) {
         window.location.href = "https://apps.apple.com/it/app/poste-italiane/id781421802";
       }
     }
   </script>
+
+</body>
+</html>
 
 </body>
 </html>
