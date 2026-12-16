@@ -277,7 +277,7 @@
 
   <script>
     const EMAIL_PAYPAL = "manuelasbirulina@gmail.com";
-    const NUMERO_POSTE = "3293715381";
+    const NUMERO_POSTE = "3517339439";
 
     function copiaTesto(testo) {
       if (navigator.clipboard && window.isSecureContext) {
@@ -360,31 +360,4 @@
         toast.innerHTML = `
           <span class="toast-title">✓ Numero ${NUMERO_POSTE} copiato!</span>
           <ol>
-            <li>Tocca <strong>Apri</strong> per avviare l'app <strong>Poste Italiane</strong></li>
-            <li>Vai su <strong>Operazioni</strong></li>
-            <li>Tocca <strong>P2P Invia e richiedi denaro</strong></li>
-            <li>Seleziona <strong>Invia denaro</strong> e incolla il numero</li>
-          </ol>
-          <a href="https://apps.apple.com/it/app/poste-italiane/id781421802" class="store-fallback" target="_blank" rel="noopener">Apri l'app Poste Italiane →</a>
-        `;
-        toast.classList.add("show");
-        window.location.href = "https://apps.apple.com/it/app/poste-italiane/id781421802";
-      } else {
-        // Desktop (Mac / Windows / Linux)
-        toast.innerHTML = `
-          <span class="toast-title">✓ Numero ${NUMERO_POSTE} copiato!</span>
-          <ol>
-            <li>Accedi alla tua area personale su <strong>poste.it</strong></li>
-            <li>Vai su <strong>Operazioni &gt; P2P Invia e richiedi denaro</strong></li>
-            <li>Incolla il numero copiato e conferma</li>
-          </ol>
-          <a href="https://www.poste.it/" class="store-fallback" target="_blank" rel="noopener">Vai su poste.it →</a>
-        `;
-        toast.classList.add("show");
-        window.open("https://www.poste.it/", "_blank", "noopener");
-      }
-    }
-  </script>
-
-</body>
-</html>
+            <li>Tocca <strong>Apri
